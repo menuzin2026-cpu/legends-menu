@@ -261,7 +261,7 @@ export default function SuperAdminPage() {
   }
 
   return (
-    <div className="min-h-screen p-4" style={{ backgroundColor: 'var(--app-bg, #400810)' }}>
+    <div className="min-h-screen p-4" style={{ backgroundColor: 'var(--app-bg, #0B0B0B)' }}>
       <div className="max-w-4xl mx-auto">
         <div 
           className="flex items-center justify-between mb-8 backdrop-blur-xl rounded-2xl p-4 border"

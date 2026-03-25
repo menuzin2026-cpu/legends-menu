@@ -1,4 +1,4 @@
-import { RestaurantData } from '@/lib/get-restaurant-data'
+import { RestaurantData } from '@/lib/application/get-restaurant-data'
 
 interface WelcomeTextProps {
   restaurant: RestaurantData

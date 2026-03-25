@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { ensureThemeColumns } from '@/lib/ensure-columns'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { ensureThemeColumns } from '@/lib/infrastructure/ensure-columns'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(
         {
           theme: {
-            appBg: '#400810', // Default background
+            appBg: '#0B0B0B', // Default background
             menuBackgroundR2Key: null,
             menuBackgroundR2Url: null,
             itemNameTextColor: null,
@@ -76,7 +76,7 @@ export async function GET(request: NextRequest) {
       update: {}, // No update needed if exists
       create: {
         restaurantId: restaurant.id,
-        appBg: '#400810', // Default background
+        appBg: '#0B0B0B', // Default background
       },
     })
 
@@ -112,7 +112,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         theme: {
-          appBg: '#400810', // Default background
+          appBg: '#0B0B0B', // Default background
           menuBackgroundR2Key: null,
           menuBackgroundR2Url: null,
           itemNameTextColor: null,

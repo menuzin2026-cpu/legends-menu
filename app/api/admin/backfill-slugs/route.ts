@@ -1,8 +1,8 @@
 export const dynamic = "force-dynamic"
 
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getAdminSession } from '@/lib/auth'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { getAdminSession } from '@/lib/application/auth'
 
 // Helper function to generate slug from restaurant name
 function generateSlug(name: string): string {

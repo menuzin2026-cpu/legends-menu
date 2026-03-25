@@ -2,7 +2,7 @@
 
 import { Search, MessageSquare } from 'lucide-react'
 import { LanguageSwitcher } from './language-switcher'
-import { Language } from '@/lib/i18n'
+import { Language } from '@/lib/application/i18n'
 
 interface FloatingActionBarProps {
   currentLang: Language

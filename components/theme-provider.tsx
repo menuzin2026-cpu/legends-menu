@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { generateColorScheme, normalizeToHex } from '@/lib/color-utils'
+import { generateColorScheme, normalizeToHex } from '@/lib/presentation/color-utils'
 
 export function ThemeProvider() {
   const pathname = usePathname()

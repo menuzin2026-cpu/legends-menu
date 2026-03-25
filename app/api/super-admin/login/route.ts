@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic"
 
 import { NextRequest, NextResponse } from 'next/server'
-import { createSuperAdminSession, checkRateLimit, getSuperAdminPin } from '@/lib/auth'
+import { createSuperAdminSession, checkRateLimit, getSuperAdminPin } from '@/lib/application/auth'
 import { z } from 'zod'
 
 const loginSchema = z.object({

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { unstable_cache } from 'next/cache'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/infrastructure/prisma'
 
 async function getMenuSections() {
   return await prisma.section.findMany({

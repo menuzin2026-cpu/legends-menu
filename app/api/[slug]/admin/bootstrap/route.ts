@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import { requireAdminSession } from '@/lib/auth'
-import { prisma } from '@/lib/prisma'
+import { requireAdminSession } from '@/lib/application/auth'
+import { prisma } from '@/lib/infrastructure/prisma'
 import { unstable_cache } from 'next/cache'
 
 export const dynamic = 'force-dynamic'
@@ -102,7 +102,7 @@ async function fetchBootstrapData(restaurantId: string) {
     finalTheme = await prisma.theme.create({
       data: {
         restaurantId,
-        appBg: '#400810',
+        appBg: '#0B0B0B',
       },
     })
   }
@@ -161,7 +161,7 @@ export async function GET(
     const session = await requireAdminSession()
     
     // Verify slug matches session
-    const { prisma } = await import('@/lib/prisma')
+    const { prisma } = await import('@/lib/infrastructure/prisma')
     const restaurant = await prisma.restaurant.findUnique({
       where: { id: session.restaurantId },
       select: { slug: true },

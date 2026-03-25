@@ -6,7 +6,7 @@ import { ChevronDown, ChevronRight, Plus, Edit2, Trash2, Upload, X, GripVertical
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import toast from 'react-hot-toast'
-import { formatPrice } from '@/lib/utils'
+import { formatPrice } from '@/lib/presentation/utils'
 import { useAdminBootstrap } from '../admin-context'
 import { MenuBuilderSkeleton } from '../components/admin-skeleton'
 import {

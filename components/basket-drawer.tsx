@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { X, Plus, Minus } from 'lucide-react'
-import { Language } from '@/lib/i18n'
-import { getLocalizedText } from '@/lib/i18n'
-import { formatPrice } from '@/lib/utils'
+import { Language } from '@/lib/application/i18n'
+import { getLocalizedText } from '@/lib/application/i18n'
+import { formatPrice } from '@/lib/presentation/utils'
 
 interface BasketItem {
   id: string

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getR2Client } from '@/lib/r2-client'
+import { getR2Client } from '@/lib/infrastructure/r2-client'
 
 /**
  * Server-side verification endpoint
@@ -68,7 +68,7 @@ export async function GET() {
 
     // Check presign endpoint would work
     try {
-      const { generatePresignedUrl, generateR2Key } = await import('@/lib/r2-client')
+      const { generatePresignedUrl, generateR2Key } = await import('@/lib/infrastructure/r2-client')
       const testKey = generateR2Key('logo', 'test-restaurant-id', 'test.jpg')
       checks.presign_function_available = true
       console.log('[R2 VERIFY] Presign functions are available')

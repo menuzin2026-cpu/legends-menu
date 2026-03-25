@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/infrastructure/prisma'
 import WelcomePageClient from './welcome-client'
 
 export const dynamic = 'force-dynamic'

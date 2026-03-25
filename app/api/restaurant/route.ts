@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { ensureRestaurantWelcomeBgMimeTypeColumn } from '@/lib/ensure-columns'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { ensureRestaurantWelcomeBgMimeTypeColumn } from '@/lib/infrastructure/ensure-columns'
 
 export async function GET() {
   try {

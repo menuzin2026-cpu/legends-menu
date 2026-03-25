@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { Language, languages } from '@/lib/i18n'
+import { Language, languages } from '@/lib/application/i18n'
 import { Globe } from 'lucide-react'
 
 interface LanguageSwitcherProps {
@@ -97,7 +97,7 @@ export function LanguageSwitcher({ currentLang, onLanguageChange }: LanguageSwit
               }`}
               style={{
                 backgroundColor: currentLang === lang.code 
-                  ? 'var(--app-bg, #400810)' 
+                  ? 'var(--app-bg, #0B0B0B)' 
                   : 'var(--auto-surface-bg-2, rgba(255, 255, 255, 0.05))',
                 color: 'var(--auto-text-primary, #FFFFFF)',
               }}

@@ -1,9 +1,9 @@
 export const dynamic = "force-dynamic"
 
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { requireAdminSession, deleteAdminSession, SessionExpiredError } from '@/lib/auth'
-import { ensureThemeColumns } from '@/lib/ensure-columns'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { requireAdminSession, deleteAdminSession, SessionExpiredError } from '@/lib/application/auth'
+import { ensureThemeColumns } from '@/lib/infrastructure/ensure-columns'
 import { z } from 'zod'
 
 const themeSchema = z.object({
@@ -60,7 +60,7 @@ export async function GET(
         update: {}, // No update needed if exists
         create: {
           restaurantId: restaurant.id,
-          appBg: '#400810', // Default background
+          appBg: '#0B0B0B', // Default background
         },
       })
 
@@ -222,7 +222,7 @@ export async function PUT(
       update: updateData, // Update existing theme for this restaurant
       create: {
         restaurantId: restaurant.id, // Create new theme for this restaurant
-        appBg: validatedData.appBg || '#400810',
+        appBg: validatedData.appBg || '#0B0B0B',
         ...updateData,
       },
     })

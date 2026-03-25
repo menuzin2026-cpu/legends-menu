@@ -81,7 +81,7 @@ export function AnimatedBasketIcon({
         <span 
           className="absolute -top-2 -right-2 text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg border-2"
           style={{
-            backgroundColor: 'var(--app-bg, #400810)',
+            backgroundColor: 'var(--app-bg, #0B0B0B)',
             color: 'var(--auto-text-primary, #FFFFFF)',
             borderColor: 'var(--auto-border, rgba(255, 255, 255, 0.2))',
             boxShadow: `0 4px 6px -1px var(--auto-shadow-color, rgba(0, 0, 0, 0.3))`,

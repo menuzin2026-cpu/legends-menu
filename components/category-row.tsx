@@ -1,7 +1,7 @@
 'use client'
 
-import { Language } from '@/lib/i18n'
-import { getLocalizedText } from '@/lib/i18n'
+import { Language } from '@/lib/application/i18n'
+import { getLocalizedText } from '@/lib/application/i18n'
 
 interface Category {
   id: string

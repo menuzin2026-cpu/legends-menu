@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { requireAdminSession, SessionExpiredError, deleteAdminSession } from '@/lib/auth'
-import { ensureRestaurantWelcomeBgMimeTypeColumn, ensureRestaurantSocialMediaColumns } from '@/lib/ensure-columns'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { requireAdminSession, SessionExpiredError, deleteAdminSession } from '@/lib/application/auth'
+import { ensureRestaurantWelcomeBgMimeTypeColumn, ensureRestaurantSocialMediaColumns } from '@/lib/infrastructure/ensure-columns'
 import { unstable_cache } from 'next/cache'
 
 export const dynamic = "force-dynamic"
@@ -321,8 +321,8 @@ export async function PUT(request: NextRequest) {
     // Update the fallback settings in database
     try {
       const defaultBrandColors = {
-        menuGradientStart: '#5C0015',
-        menuGradientEnd: '#800020',
+        menuGradientStart: '#111111',
+        menuGradientEnd: '#1A1A1A',
         headerText: '#FFFFFF',
         headerIcons: '#FFFFFF',
         activeTab: '#FFFFFF',
@@ -335,7 +335,7 @@ export async function PUT(request: NextRequest) {
         dividerLine: '#718096',
         modalBg: '#2D3748',
         modalOverlay: 'rgba(0,0,0,0.7)',
-        buttonBg: '#800020',
+        buttonBg: '#1A1A1A',
         buttonText: '#FFFFFF',
         feedbackCardBg: '#4A5568',
         feedbackCardText: '#FFFFFF',

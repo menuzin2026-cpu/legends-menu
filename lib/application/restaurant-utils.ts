@@ -1,5 +1,5 @@
-import { prisma } from '@/lib/prisma'
-import { ensureRestaurantWelcomeBgMimeTypeColumn, ensureRestaurantSocialMediaColumns } from '@/lib/ensure-columns'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { ensureRestaurantWelcomeBgMimeTypeColumn, ensureRestaurantSocialMediaColumns } from '@/lib/infrastructure/ensure-columns'
 
 const RESERVED_SLUGS = [
   'super-admin',

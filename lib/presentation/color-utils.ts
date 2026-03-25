@@ -69,7 +69,7 @@ function adjustBrightness(hex: string, amount: number): string {
  */
 function generateGlowColor(backgroundColor: string, opacity: number = 0.35): string {
   const rgb = hexToRgb(backgroundColor)
-  if (!rgb) return `rgba(64, 8, 16, ${opacity})` // Fallback to default background
+  if (!rgb) return `rgba(11, 11, 11, ${opacity})` // Fallback to default background
   
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity})`
 }
@@ -80,7 +80,7 @@ function generateGlowColor(backgroundColor: string, opacity: number = 0.35): str
  */
 function generateEdgeAccentColor(backgroundColor: string, opacity: number = 0.4): string {
   const rgb = hexToRgb(backgroundColor)
-  if (!rgb) return `rgba(64, 8, 16, ${opacity})` // Fallback to default background
+  if (!rgb) return `rgba(11, 11, 11, ${opacity})` // Fallback to default background
   
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity})`
 }
@@ -92,7 +92,7 @@ function generateEdgeAccentColor(backgroundColor: string, opacity: number = 0.4)
  */
 function generateLighterSurface(backgroundColor: string, opacity: number = 0.9): string {
   const rgb = hexToRgb(backgroundColor)
-  if (!rgb) return `rgba(64, 8, 16, ${opacity})` // Fallback to default background
+  if (!rgb) return `rgba(11, 11, 11, ${opacity})` // Fallback to default background
   
   const isLight = isLightColor(backgroundColor)
   
@@ -135,8 +135,8 @@ export function generateColorScheme(backgroundColor: string): {
 
   if (!rgb) {
     // Fallback to default dark theme
-    const fallbackBg = '#400810'
-    const fallbackPrimary = '#800020'
+    const fallbackBg = '#0B0B0B'
+    const fallbackPrimary = '#1A1A1A'
     return {
       textPrimary: '#FFFFFF',
       textSecondary: 'rgba(255, 255, 255, 0.9)',
@@ -144,7 +144,7 @@ export function generateColorScheme(backgroundColor: string): {
       surfaceBg2: 'rgba(255, 255, 255, 0.05)',
       border: 'rgba(255, 255, 255, 0.2)',
       primary: fallbackPrimary,
-      primaryHover: '#A00028',
+      primaryHover: '#333333',
       primaryText: '#FFFFFF',
       accent: '#FBBF24',
       muted: 'rgba(255, 255, 255, 0.5)',

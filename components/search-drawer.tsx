@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { X, Search as SearchIcon } from 'lucide-react'
-import { Language } from '@/lib/i18n'
-import { getLocalizedText } from '@/lib/i18n'
+import { Language } from '@/lib/application/i18n'
+import { getLocalizedText } from '@/lib/application/i18n'
 import { Input } from './ui/input'
 
 interface Item {
@@ -123,7 +123,7 @@ export function SearchDrawer({
         style={{
           height: '100%',
           maxHeight: '100dvh',
-          backgroundColor: 'var(--app-bg, #400810)',
+          backgroundColor: 'var(--app-bg, #0B0B0B)',
           borderColor: 'var(--auto-border, rgba(255, 255, 255, 0.2))',
           boxShadow: `0 10px 25px -5px var(--auto-shadow-color, rgba(0, 0, 0, 0.3)), 0 4px 6px -2px var(--auto-shadow-color-light, rgba(0, 0, 0, 0.1))`,
           WebkitOverflowScrolling: 'touch',
@@ -136,7 +136,7 @@ export function SearchDrawer({
         <div 
           className="sticky top-0 backdrop-blur-xl border-b p-4 z-10"
           style={{
-            backgroundColor: 'var(--app-bg, #400810)',
+            backgroundColor: 'var(--app-bg, #0B0B0B)',
             borderColor: 'var(--auto-border, rgba(255, 255, 255, 0.2))',
             paddingTop: 'calc(1rem + env(safe-area-inset-top, 0))',
           }}

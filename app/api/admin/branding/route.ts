@@ -1,8 +1,8 @@
 export const dynamic = "force-dynamic"
 
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { requireAdminSession } from '@/lib/auth'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { requireAdminSession } from '@/lib/application/auth'
 
 export async function GET() {
   try {
@@ -43,8 +43,8 @@ export async function PUT(request: NextRequest) {
       })
 
       const defaultBrandColors = {
-        menuGradientStart: '#5C0015',
-        menuGradientEnd: '#800020',
+        menuGradientStart: '#111111',
+        menuGradientEnd: '#1A1A1A',
         headerText: '#FFFFFF',
         headerIcons: '#FFFFFF',
         activeTab: '#FFFFFF',
@@ -57,7 +57,7 @@ export async function PUT(request: NextRequest) {
         dividerLine: '#718096',
         modalBg: '#2D3748',
         modalOverlay: 'rgba(0,0,0,0.7)',
-        buttonBg: '#800020',
+        buttonBg: '#1A1A1A',
         buttonText: '#FFFFFF',
         feedbackCardBg: '#4A5568',
         feedbackCardText: '#FFFFFF',

@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic"
 
 import { NextResponse } from 'next/server'
-import { deleteAdminSession } from '@/lib/auth'
+import { deleteAdminSession } from '@/lib/application/auth'
 
 export async function POST() {
   await deleteAdminSession()

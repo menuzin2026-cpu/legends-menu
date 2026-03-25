@@ -10,8 +10,8 @@ const config: Config = {
     extend: {
       colors: {
         burgundy: {
-          DEFAULT: '#800020',
-          dark: '#5C0015',
+          DEFAULT: '#1A1A1A',
+          dark: '#111111',
           light: '#A00030',
         },
       },

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/infrastructure/prisma'
 
 // Enable caching for public endpoint (shorter cache for items)
 export const revalidate = 30 // Revalidate every 30 seconds

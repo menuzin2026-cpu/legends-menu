@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getAdminSession } from '@/lib/auth'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { getAdminSession } from '@/lib/application/auth'
 import { z } from 'zod'
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024 // 5MB

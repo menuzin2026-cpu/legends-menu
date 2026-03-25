@@ -1,9 +1,9 @@
 export const dynamic = "force-dynamic"
 
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getSuperAdminSession } from '@/lib/auth'
-import { deleteR2Object, deleteR2ObjectsByPrefix } from '@/lib/r2-client'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { getSuperAdminSession } from '@/lib/application/auth'
+import { deleteR2Object, deleteR2ObjectsByPrefix } from '@/lib/infrastructure/r2-client'
 
 export async function DELETE(
   request: NextRequest,

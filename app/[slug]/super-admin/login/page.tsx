@@ -42,7 +42,7 @@ export default function SuperAdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: 'var(--app-bg, #400810)' }}>
+    <div className="min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: 'var(--app-bg, #0B0B0B)' }}>
       <div 
         className="backdrop-blur-xl rounded-3xl border p-8 w-full max-w-md"
         style={{
@@ -55,7 +55,7 @@ export default function SuperAdminLoginPage() {
           <div 
             className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 shadow-lg border border-white/20"
             style={{
-              backgroundColor: 'var(--app-bg, #400810)',
+              backgroundColor: 'var(--app-bg, #0B0B0B)',
             }}
           >
             <Lock className="w-8 h-8 text-white" />
@@ -91,7 +91,7 @@ export default function SuperAdminLoginPage() {
             className="w-full"
             size="lg"
             style={{
-              backgroundColor: 'var(--app-bg, #400810)',
+              backgroundColor: 'var(--app-bg, #0B0B0B)',
               color: 'var(--auto-text-primary, #FFFFFF)',
             }}
           >

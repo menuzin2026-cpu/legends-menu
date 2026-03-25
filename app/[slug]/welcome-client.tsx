@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { RestaurantData } from '@/lib/get-restaurant-data'
+import { RestaurantData } from '@/lib/application/get-restaurant-data'
 import { WelcomeBackground } from './welcome-background'
 
 interface WelcomeClientProps {

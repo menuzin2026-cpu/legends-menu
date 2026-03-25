@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { MapPin, Phone } from 'lucide-react'
-import { Language, languages } from '@/lib/i18n'
+import { Language, languages } from '@/lib/application/i18n'
 
 interface WelcomeClientProps {
   slug: string
@@ -279,7 +279,7 @@ export default function WelcomeClient({ slug }: WelcomeClientProps) {
               className="w-full h-full absolute inset-0"
               style={{ 
                 zIndex: 2,
-                backgroundColor: 'var(--app-bg, #400810)', // Prevent white flash while loading
+                backgroundColor: 'var(--app-bg, #0B0B0B)', // Prevent white flash while loading
               }}
             >
               <video
@@ -382,7 +382,7 @@ export default function WelcomeClient({ slug }: WelcomeClientProps) {
               className="absolute inset-0"
               style={{ 
                 zIndex: 1,
-                backgroundColor: 'var(--app-bg, #400810)',
+                backgroundColor: 'var(--app-bg, #0B0B0B)',
               }}
             />
           ) : (
@@ -407,7 +407,7 @@ export default function WelcomeClient({ slug }: WelcomeClientProps) {
       ) : (
         <div 
           className={`absolute inset-0 background-fade-in ${isLoaded ? 'animate-in' : ''}`}
-          style={{ backgroundColor: 'var(--app-bg, #400810)' }}
+          style={{ backgroundColor: 'var(--app-bg, #0B0B0B)' }}
         />
       )}
 

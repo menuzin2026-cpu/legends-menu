@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/infrastructure/prisma'
 
 // Temporary debug endpoint - remove or add admin auth after fixing
 export async function GET() {

@@ -403,7 +403,7 @@ export default function TypographyPage() {
                 <div 
                   className="aspect-square w-full rounded-xl mb-3 flex items-center justify-center admin-heading/60"
                   style={{
-                    backgroundColor: 'var(--app-bg, #400810)',
+                    backgroundColor: 'var(--app-bg, #0B0B0B)',
                   }}
                 >
                   Item Image

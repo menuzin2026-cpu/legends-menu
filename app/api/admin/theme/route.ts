@@ -1,8 +1,8 @@
 export const dynamic = "force-dynamic"
 
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { requireAdminSession } from '@/lib/auth'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { requireAdminSession } from '@/lib/application/auth'
 import { z } from 'zod'
 
 const themeSchema = z.object({
@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
       theme = await prisma.theme.create({
         data: {
           restaurantId: session.restaurantId,
-          appBg: '#400810', // Default background
+          appBg: '#0B0B0B', // Default background
         },
       })
     }
@@ -179,7 +179,7 @@ export async function PUT(request: NextRequest) {
     if (validatedData.appBg !== undefined) {
       updateData.appBg = validatedData.appBg
     } else if (!existingTheme) {
-      updateData.appBg = '#400810' // Default if creating new
+      updateData.appBg = '#0B0B0B' // Default if creating new
     }
     
     if (validatedData.menuBackgroundR2Key !== undefined) {
@@ -216,7 +216,7 @@ export async function PUT(request: NextRequest) {
       update: updateData, // Update existing theme for this restaurant
       create: {
         restaurantId: session.restaurantId, // Create new theme for this restaurant
-        appBg: validatedData.appBg || '#400810',
+        appBg: validatedData.appBg || '#0B0B0B',
         ...updateData,
       },
     })

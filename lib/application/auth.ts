@@ -107,7 +107,7 @@ export async function requireAdminSession(): Promise<AdminSessionData> {
   }
   
   // Verify restaurant still exists (not deleted) - only if cache miss or expired
-  const { prisma } = await import('@/lib/prisma')
+  const { prisma } = await import('@/lib/infrastructure/prisma')
   const restaurant = await prisma.restaurant.findUnique({
     where: { id: session.restaurantId },
     select: { id: true },

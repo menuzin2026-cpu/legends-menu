@@ -1,9 +1,9 @@
 export const dynamic = "force-dynamic"
 
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getSuperAdminSession } from '@/lib/auth'
-import { validateSlug } from '@/lib/restaurant-utils'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { getSuperAdminSession } from '@/lib/application/auth'
+import { validateSlug } from '@/lib/application/restaurant-utils'
 import { z } from 'zod'
 
 const createRestaurantSchema = z.object({

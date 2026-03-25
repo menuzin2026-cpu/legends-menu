@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic"
 
 import { NextResponse } from 'next/server'
-import { getSuperAdminSession } from '@/lib/auth'
+import { getSuperAdminSession } from '@/lib/application/auth'
 
 export async function GET() {
   const isAuthenticated = await getSuperAdminSession()

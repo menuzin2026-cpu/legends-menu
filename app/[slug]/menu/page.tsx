@@ -11,9 +11,9 @@ import { SearchDrawer } from '@/components/search-drawer'
 import { BasketDrawer } from '@/components/basket-drawer'
 import { PoweredByFooter } from '@/components/powered-by-footer'
 import { CategorySectionSkeleton, SectionHeaderSkeleton, MenuItemSkeleton } from '@/components/menu-skeleton'
-import { Language } from '@/lib/i18n'
-import { getLocalizedText } from '@/lib/i18n'
-import { detectOverflow } from '@/lib/debug-overflow'
+import { Language } from '@/lib/application/i18n'
+import { getLocalizedText } from '@/lib/application/i18n'
+import { detectOverflow } from '@/lib/presentation/debug-overflow'
 
 interface Section {
   id: string
@@ -1184,7 +1184,7 @@ function MenuPageContent() {
   return (
     <div 
       className="min-h-dvh w-full overflow-x-hidden relative" 
-      style={{ backgroundColor: 'var(--app-bg, #400810)' }}
+      style={{ backgroundColor: 'var(--app-bg, #0B0B0B)' }}
     >
       {/* Background Image - using img element like welcome page for fast loading */}
       {theme?.menuBackgroundR2Url && (
@@ -1535,7 +1535,7 @@ function MenuPageContent() {
 export default function MenuPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-dvh w-full flex items-center justify-center" style={{ backgroundColor: 'var(--app-bg, #400810)' }}>
+      <div className="min-h-dvh w-full flex items-center justify-center" style={{ backgroundColor: 'var(--app-bg, #0B0B0B)' }}>
         <div className="text-white">Loading...</div>
       </div>
     }>

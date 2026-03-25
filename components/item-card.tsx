@@ -3,9 +3,9 @@
 import { useState, useEffect, memo } from 'react'
 import Image from 'next/image'
 import { Plus, Check } from 'lucide-react'
-import { Language } from '@/lib/i18n'
-import { getLocalizedText } from '@/lib/i18n'
-import { formatPrice } from '@/lib/utils'
+import { Language } from '@/lib/application/i18n'
+import { getLocalizedText } from '@/lib/application/i18n'
+import { formatPrice } from '@/lib/presentation/utils'
 
 interface Item {
   id: string
@@ -74,7 +74,7 @@ function ItemCardComponent({ item, currentLang, onItemClick, onAddToBasket, quan
           <div 
             className="px-6 py-3 rounded-xl backdrop-blur-xl border flex items-center gap-2"
             style={{
-              backgroundColor: 'var(--app-bg, #400810)',
+              backgroundColor: 'var(--app-bg, #0B0B0B)',
               color: 'var(--auto-text-primary, #FFFFFF)',
               borderColor: 'var(--auto-border, rgba(255, 255, 255, 0.2))',
               boxShadow: `0 20px 50px -12px var(--auto-shadow-color, rgba(0, 0, 0, 0.3)), 0 8px 16px -4px var(--auto-shadow-color-light, rgba(0, 0, 0, 0.1))`,
@@ -119,7 +119,7 @@ function ItemCardComponent({ item, currentLang, onItemClick, onAddToBasket, quan
               loading={priority ? 'eager' : 'lazy'}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-white/60 bg-gradient-to-br from-[#5C0015]/30 to-[#800020]/30">
+            <div className="w-full h-full flex items-center justify-center text-white/60 bg-gradient-to-br from-[#111111]/30 to-[#1A1A1A]/30">
               No Image
             </div>
             )
@@ -129,7 +129,7 @@ function ItemCardComponent({ item, currentLang, onItemClick, onAddToBasket, quan
             <div 
               className="absolute top-2 right-2 text-sm font-bold rounded-full w-8 h-8 flex items-center justify-center backdrop-blur-sm z-10 border-2"
               style={{
-                backgroundColor: 'var(--app-bg, #400810)',
+                backgroundColor: 'var(--app-bg, #0B0B0B)',
                 color: 'var(--auto-text-primary, #FFFFFF)',
                 borderColor: 'var(--auto-border, rgba(255, 255, 255, 0.2))',
                 boxShadow: `0 4px 6px -1px var(--auto-shadow-color, rgba(0, 0, 0, 0.3))`,
@@ -172,10 +172,10 @@ function ItemCardComponent({ item, currentLang, onItemClick, onAddToBasket, quan
               }`}
               style={{
                 backgroundColor: isAdding 
-                  ? 'var(--auto-lighter-surface, rgba(84, 28, 36, 0.9))' 
-                  : 'var(--app-bg, #400810)',
+                  ? 'var(--auto-lighter-surface, rgba(22, 22, 22, 0.9))' 
+                  : 'var(--app-bg, #0B0B0B)',
                 color: 'var(--auto-text-primary, #FFFFFF)',
-                boxShadow: `0 0 12px var(--auto-primary-glow-subtle, rgba(64, 8, 16, 0.25)), 0 4px 16px var(--auto-shadow-color, rgba(0, 0, 0, 0.3)), inset 0 1px 0 rgba(255, 255, 255, 0.2)`
+                boxShadow: `0 0 12px var(--auto-primary-glow-subtle, rgba(11, 11, 11, 0.25)), 0 4px 16px var(--auto-shadow-color, rgba(0, 0, 0, 0.3)), inset 0 1px 0 rgba(255, 255, 255, 0.2)`
               }}
               aria-label="Add to basket"
             >

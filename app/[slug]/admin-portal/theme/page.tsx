@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { X, Copy, Check, Palette, Upload } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { HexColorPicker } from 'react-colorful'
-import { generateColorScheme, normalizeToHex } from '@/lib/color-utils'
+import { generateColorScheme, normalizeToHex } from '@/lib/presentation/color-utils'
 import { useAdminBootstrap } from '../admin-context'
 import { SettingsSkeleton } from '../components/admin-skeleton'
 
@@ -24,7 +24,7 @@ interface ThemeColors {
 }
 
 const defaultTheme: ThemeColors = {
-  appBg: '#400810',
+  appBg: '#0B0B0B',
   menuBackgroundR2Url: null,
   itemNameTextColor: null,
   itemPriceTextColor: null,
@@ -64,7 +64,7 @@ function getInitialTheme(): ThemeColors {
   
   try {
     const currentBg = getComputedStyle(document.documentElement).getPropertyValue('--app-bg').trim()
-    if (currentBg && currentBg !== '#400810' && currentBg !== '') {
+    if (currentBg && currentBg !== '#0B0B0B' && currentBg !== '') {
       return { appBg: currentBg }
     }
   } catch (error) {
@@ -273,7 +273,7 @@ export default function ThemePage() {
       if (style && style.backgroundColor && (
         style.backgroundColor.includes('400810') || 
         style.backgroundColor.includes('rgb(64, 8, 16)') ||
-        style.backgroundColor === 'var(--app-bg, #400810)'
+        style.backgroundColor === 'var(--app-bg, #0B0B0B)'
       )) {
         style.backgroundColor = themeData.appBg
       }
@@ -497,7 +497,7 @@ export default function ThemePage() {
     setSelectedColor(key)
     // Convert rgba to hex for the color picker
     // For optional color fields, use fallback; appBg is always a string
-    const colorValue = (previewTheme[key] ?? defaultTheme[key] ?? (key === 'appBg' ? '#400810' : (key === 'headerFooterBgColor' || key === 'glassTintColor' ? '#FFFFFF' : '#000000'))) as string | null
+    const colorValue = (previewTheme[key] ?? defaultTheme[key] ?? (key === 'appBg' ? '#0B0B0B' : (key === 'headerFooterBgColor' || key === 'glassTintColor' ? '#FFFFFF' : '#000000'))) as string | null
     if (colorValue) {
       const hexColor = rgbaToHex(colorValue)
       setTempColor(hexColor)
@@ -636,7 +636,7 @@ export default function ThemePage() {
                       }
                     }}
                     className="flex-1 text-sm"
-                    placeholder="#400810"
+                    placeholder="#0B0B0B"
                     style={{
                       border: '1px solid #D1D5DB',
                       backgroundColor: '#FFFFFF',

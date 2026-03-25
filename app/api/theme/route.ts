@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/infrastructure/prisma'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
     if (!slug) {
       return NextResponse.json({
         theme: {
-          appBg: '#400810',
+          appBg: '#0B0B0B',
         },
       })
     }
@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
     if (!restaurant) {
       return NextResponse.json({
         theme: {
-          appBg: '#400810',
+          appBg: '#0B0B0B',
         },
       })
     }
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
       theme = await prisma.theme.create({
         data: {
           restaurantId: restaurant.id,
-          appBg: '#400810',
+          appBg: '#0B0B0B',
         },
       })
     }
@@ -66,7 +66,7 @@ export async function GET(request: NextRequest) {
     // Return a default theme if there's an error
     return NextResponse.json({
       theme: {
-        appBg: '#400810',
+        appBg: '#0B0B0B',
       },
     })
   }

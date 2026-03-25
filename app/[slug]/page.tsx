@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/infrastructure/prisma'
 import { WelcomeClient } from './welcome-client'
 import { WelcomeLogo } from './welcome-logo'
 import { WelcomeText } from './welcome-text'
 import { WelcomeContact } from './welcome-contact'
 import { WelcomeLanguageButtons } from './welcome-language-buttons'
 import { SocialMediaIcons } from '@/components/social-media-icons'
-import { RestaurantData } from '@/lib/get-restaurant-data'
+import { RestaurantData } from '@/lib/application/get-restaurant-data'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0

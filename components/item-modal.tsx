@@ -2,9 +2,9 @@
 
 import Image from 'next/image'
 import { X } from 'lucide-react'
-import { Language } from '@/lib/i18n'
-import { getLocalizedText, getLocalizedDescription } from '@/lib/i18n'
-import { formatPrice } from '@/lib/utils'
+import { Language } from '@/lib/application/i18n'
+import { getLocalizedText, getLocalizedDescription } from '@/lib/application/i18n'
+import { formatPrice } from '@/lib/presentation/utils'
 
 interface Item {
   id: string
@@ -43,7 +43,7 @@ export function ItemModal({ item, currentLang, isOpen, onClose, currency = 'IQD'
       <div
         className="relative backdrop-blur-xl rounded-3xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto border"
         style={{
-          backgroundColor: 'var(--app-bg, #400810)',
+          backgroundColor: 'var(--app-bg, #0B0B0B)',
           borderColor: 'var(--auto-border, rgba(255, 255, 255, 0.2))',
           boxShadow: `0 10px 25px -5px var(--auto-shadow-color, rgba(0, 0, 0, 0.3)), 0 4px 6px -2px var(--auto-shadow-color-light, rgba(0, 0, 0, 0.1))`,
         }}

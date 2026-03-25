@@ -1,14 +1,14 @@
 export const dynamic = "force-dynamic"
 
 import { NextResponse } from 'next/server'
-import { getAdminSession } from '@/lib/auth'
+import { getAdminSession } from '@/lib/application/auth'
 
 export async function GET() {
   const startTime = Date.now()
   const session = await getAdminSession()
   if (!session) {
     // Session expired or not found - return SESSION_EXPIRED error
-    const { deleteAdminSession } = await import('@/lib/auth')
+    const { deleteAdminSession } = await import('@/lib/application/auth')
     await deleteAdminSession()
     return NextResponse.json(
       { ok: false, error: 'SESSION_EXPIRED' },
@@ -18,7 +18,7 @@ export async function GET() {
   
   // Verify restaurant still exists (not deleted)
   // Select only needed fields for better performance
-  const { prisma } = await import('@/lib/prisma')
+  const { prisma } = await import('@/lib/infrastructure/prisma')
   const restaurant = await prisma.restaurant.findUnique({
     where: { id: session.restaurantId },
     select: { id: true, slug: true },
@@ -26,7 +26,7 @@ export async function GET() {
   
   if (!restaurant) {
     // Restaurant was deleted - clear session and return 404
-    const { deleteAdminSession } = await import('@/lib/auth')
+    const { deleteAdminSession } = await import('@/lib/application/auth')
     await deleteAdminSession()
     return NextResponse.json(
       { authenticated: false, error: 'Restaurant not found: This restaurant has been deleted' },

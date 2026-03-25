@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { ensureRestaurantWelcomeBgMimeTypeColumn, ensureRestaurantSocialMediaColumns } from '@/lib/ensure-columns'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { ensureRestaurantWelcomeBgMimeTypeColumn, ensureRestaurantSocialMediaColumns } from '@/lib/infrastructure/ensure-columns'
 import { unstable_cache } from 'next/cache'
 
 export const dynamic = 'force-dynamic'
@@ -32,8 +32,8 @@ const getFallbackData = async (slug: string) => {
         googleMapsUrl: fallbackSettings.googleMapsUrl,
         phoneNumber: fallbackSettings.phoneNumber,
         brandColors: (fallbackSettings.brandColors as any) || {
-          menuGradientStart: '#5C0015',
-          menuGradientEnd: '#800020',
+          menuGradientStart: '#111111',
+          menuGradientEnd: '#1A1A1A',
           headerText: '#FFFFFF',
           headerIcons: '#FFFFFF',
           activeTab: '#FFFFFF',
@@ -46,7 +46,7 @@ const getFallbackData = async (slug: string) => {
           dividerLine: '#718096',
           modalBg: '#2D3748',
           modalOverlay: 'rgba(0,0,0,0.7)',
-          buttonBg: '#800020',
+          buttonBg: '#1A1A1A',
           buttonText: '#FFFFFF',
           feedbackCardBg: '#4A5568',
           feedbackCardText: '#FFFFFF',
@@ -79,8 +79,8 @@ const getFallbackData = async (slug: string) => {
     googleMapsUrl: null,
     phoneNumber: null,
     brandColors: {
-      menuGradientStart: '#5C0015',
-      menuGradientEnd: '#800020',
+      menuGradientStart: '#111111',
+      menuGradientEnd: '#1A1A1A',
       headerText: '#FFFFFF',
       headerIcons: '#FFFFFF',
       activeTab: '#FFFFFF',
@@ -93,7 +93,7 @@ const getFallbackData = async (slug: string) => {
       dividerLine: '#718096',
       modalBg: '#2D3748',
       modalOverlay: 'rgba(0,0,0,0.7)',
-      buttonBg: '#800020',
+      buttonBg: '#1A1A1A',
       buttonText: '#FFFFFF',
       feedbackCardBg: '#4A5568',
       feedbackCardText: '#FFFFFF',

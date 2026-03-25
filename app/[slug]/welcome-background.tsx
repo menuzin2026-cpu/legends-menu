@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useEffect, useState } from 'react'
-import { RestaurantData } from '@/lib/get-restaurant-data'
+import { RestaurantData } from '@/lib/application/get-restaurant-data'
 
 interface WelcomeBackgroundProps {
   restaurant: RestaurantData
@@ -62,7 +62,7 @@ export function WelcomeBackground({ restaurant, isLoaded }: WelcomeBackgroundPro
     return (
       <div 
         className={`absolute inset-0 background-fade-in ${isLoaded ? 'animate-in' : ''}`}
-        style={{ backgroundColor: 'var(--app-bg, #400810)' }}
+        style={{ backgroundColor: 'var(--app-bg, #0B0B0B)' }}
       />
     )
   }
@@ -81,7 +81,7 @@ export function WelcomeBackground({ restaurant, isLoaded }: WelcomeBackgroundPro
           className="w-full h-full absolute inset-0"
           style={{ 
             zIndex: 2,
-            backgroundColor: 'var(--app-bg, #400810)',
+            backgroundColor: 'var(--app-bg, #0B0B0B)',
           }}
         >
           <video

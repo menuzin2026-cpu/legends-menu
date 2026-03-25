@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { Language, languages } from '@/lib/i18n'
+import { Language, languages } from '@/lib/application/i18n'
 import { useState, useEffect } from 'react'
 
 interface WelcomeLanguageButtonsProps {

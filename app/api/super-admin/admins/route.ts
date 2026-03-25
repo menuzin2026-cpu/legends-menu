@@ -1,8 +1,8 @@
 export const dynamic = "force-dynamic"
 
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getSuperAdminSession, hashPin } from '@/lib/auth'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { getSuperAdminSession, hashPin } from '@/lib/application/auth'
 import { z } from 'zod'
 
 const createAdminSchema = z.object({

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { MapPin, Phone } from 'lucide-react'
-import { Language, languages } from '@/lib/i18n'
+import { Language, languages } from '@/lib/application/i18n'
 import { SocialMediaIcons } from '@/components/social-media-icons'
 
 interface Restaurant {
@@ -145,7 +145,7 @@ export default function WelcomePageClient({ restaurant }: WelcomePageClientProps
                 className="absolute inset-0 background-media-fade"
                 style={{ 
                   zIndex: 1,
-                  backgroundColor: 'var(--app-bg, #400810)',
+                  backgroundColor: 'var(--app-bg, #0B0B0B)',
                 }}
               />
               {/* Video - loads lazily */}
@@ -236,7 +236,7 @@ export default function WelcomePageClient({ restaurant }: WelcomePageClientProps
       ) : (
         <div 
           className={`absolute inset-0 background-fade-in ${isLoaded ? 'animate-in' : ''}`}
-          style={{ backgroundColor: 'var(--app-bg, #400810)' }}
+          style={{ backgroundColor: 'var(--app-bg, #0B0B0B)' }}
         />
       )}
 

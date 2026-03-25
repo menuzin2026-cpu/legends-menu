@@ -5,9 +5,9 @@ const globalForPrisma = globalThis as unknown as {
 }
 
 /**
- * Creates a PrismaClient instance with proper configuration for serverless environments.
+ * Creates a PrismaClient instance with proper configuration for serverless and edge environments.
  * 
- * IMPORTANT: For serverless environments (Vercel, etc.), ensure your DATABASE_URL
+ * IMPORTANT: For serverless environments (Cloudflare Pages, Workers, etc.), ensure your DATABASE_URL
  * uses a connection pooler if available:
  * - Neon: Use the pooled connection string (ends with ?pgbouncer=true)
  * - Supabase Transaction Mode: Use port 6543 with ?pgbouncer=true to disable prepared statements
@@ -16,7 +16,7 @@ const globalForPrisma = globalThis as unknown as {
  * - Other providers: Check their documentation for connection pooling options
  * 
  * CRITICAL: Session Mode (port 5432) has limited pool size and can cause "max clients reached" errors.
- * Use Transaction Mode (port 6543) for better connection pooling in serverless environments.
+ * Use Transaction Mode (port 6543) for better connection pooling in edge computing environments.
  */
 const createPrismaClient = () => {
   let databaseUrl = process.env.DATABASE_URL || ''
@@ -77,10 +77,10 @@ const createPrismaClient = () => {
 }
 
 /**
- * Prisma Client singleton - ensures only one instance exists across all serverless functions.
- * This prevents connection pool exhaustion in production environments.
+ * Prisma Client singleton - ensures only one instance exists across all serverless/edge functions.
+ * This prevents connection pool exhaustion in production environments like Cloudflare Pages.
  * 
- * CRITICAL: In serverless (Vercel), each function invocation could create a new PrismaClient.
+ * CRITICAL: In serverless, each function invocation could create a new PrismaClient.
  * Using globalThis ensures we reuse the same instance across all invocations.
  */
 export const prisma = globalForPrisma.prisma ?? createPrismaClient()

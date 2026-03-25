@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/infrastructure/prisma'
 import { unstable_cache } from 'next/cache'
 
 export const dynamic = 'force-dynamic'

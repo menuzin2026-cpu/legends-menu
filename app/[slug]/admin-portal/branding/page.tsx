@@ -31,8 +31,8 @@ interface BrandColors {
 }
 
 const defaultColors: BrandColors = {
-  menuGradientStart: '#5C0015',
-  menuGradientEnd: '#800020',
+  menuGradientStart: '#111111',
+  menuGradientEnd: '#1A1A1A',
   headerText: '#FFFFFF',
   headerIcons: '#FFFFFF',
   activeTab: '#FFFFFF',
@@ -45,7 +45,7 @@ const defaultColors: BrandColors = {
   dividerLine: '#718096',
   modalBg: '#2D3748',
   modalOverlay: 'rgba(0,0,0,0.7)',
-  buttonBg: '#800020',
+  buttonBg: '#1A1A1A',
   buttonText: '#FFFFFF',
   feedbackCardBg: '#4A5568',
   feedbackCardText: '#FFFFFF',
@@ -155,7 +155,7 @@ export default function BrandingPage() {
   }, [colorPickerOpen])
 
   return (
-    <div className="min-h-screen p-2 sm:p-4" style={{ backgroundColor: 'var(--app-bg, #400810)' }}>
+    <div className="min-h-screen p-2 sm:p-4" style={{ backgroundColor: 'var(--app-bg, #0B0B0B)' }}>
       <div className="max-w-6xl mx-auto">
         <div 
           className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0 mb-4 sm:mb-6 backdrop-blur-xl rounded-2xl p-3 sm:p-4 border"

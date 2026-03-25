@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdminSession } from '@/lib/auth'
-import { generatePresignedUrl, generateR2Key, getR2PublicUrl } from '@/lib/r2-client'
+import { getAdminSession } from '@/lib/application/auth'
+import { generatePresignedUrl, generateR2Key, getR2PublicUrl } from '@/lib/infrastructure/r2-client'
 import { z } from 'zod'
 
 const presignSchema = z.object({

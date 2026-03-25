@@ -1,8 +1,8 @@
 export const dynamic = "force-dynamic"
 
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { requireAdminSession, SessionExpiredError, deleteAdminSession } from '@/lib/auth'
+import { prisma } from '@/lib/infrastructure/prisma'
+import { requireAdminSession, SessionExpiredError, deleteAdminSession } from '@/lib/application/auth'
 
 export async function GET() {
   const startTime = Date.now()

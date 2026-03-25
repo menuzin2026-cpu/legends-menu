@@ -1,5 +1,5 @@
 import { MapPin, Phone } from 'lucide-react'
-import { RestaurantData } from '@/lib/get-restaurant-data'
+import { RestaurantData } from '@/lib/application/get-restaurant-data'
 
 interface WelcomeContactProps {
   restaurant: RestaurantData

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdminSession } from '@/lib/auth'
-import { getR2Client, generateR2Key, getR2PublicUrl } from '@/lib/r2-client'
+import { getAdminSession } from '@/lib/application/auth'
+import { getR2Client, generateR2Key, getR2PublicUrl } from '@/lib/infrastructure/r2-client'
 import { PutObjectCommand } from '@aws-sdk/client-s3'
 import { z } from 'zod'
 
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
     const isPlatformScope = scope === 'platformFooterLogo'
     
     if (isPlatformScope) {
-      const { getSuperAdminSession } = await import('@/lib/auth')
+      const { getSuperAdminSession } = await import('@/lib/application/auth')
       const isAuthenticated = await getSuperAdminSession()
       if (!isAuthenticated) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

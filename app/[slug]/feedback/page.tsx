@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Language } from '@/lib/i18n'
+import { Language } from '@/lib/application/i18n'
 
 const emojis = ['😍', '😊', '😐', '😕', '😢']
 
@@ -92,7 +92,7 @@ export default function FeedbackPage() {
   }
 
   return (
-    <div className="min-h-screen p-4" style={{ backgroundColor: 'var(--app-bg, #400810)' }}>
+    <div className="min-h-screen p-4" style={{ backgroundColor: 'var(--app-bg, #0B0B0B)' }}>
       <div className="max-w-2xl mx-auto">
         <div 
           className="mb-6 backdrop-blur-xl rounded-2xl p-4 border"
@@ -281,16 +281,16 @@ export default function FeedbackPage() {
             disabled={isSubmitting || staffRating === 0 || serviceRating === 0 || hygieneRating === 0}
             className="w-full text-sm sm:text-base"
             style={{
-              backgroundColor: 'var(--auto-primary, #800020)',
+              backgroundColor: 'var(--auto-primary, #1A1A1A)',
               color: 'var(--auto-primary-text, #FFFFFF)',
             }}
             onMouseEnter={(e) => {
               if (!e.currentTarget.disabled) {
-                e.currentTarget.style.backgroundColor = 'var(--auto-primary-hover, #A00028)'
+                e.currentTarget.style.backgroundColor = 'var(--auto-primary-hover, #333333)'
               }
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'var(--auto-primary, #800020)'
+              e.currentTarget.style.backgroundColor = 'var(--auto-primary, #1A1A1A)'
             }}
             size="lg"
           >

@@ -1,7 +1,7 @@
 'use client'
 
-import { Language } from '@/lib/i18n'
-import { getLocalizedText } from '@/lib/i18n'
+import { Language } from '@/lib/application/i18n'
+import { getLocalizedText } from '@/lib/application/i18n'
 
 interface Section {
   id: string
@@ -49,7 +49,7 @@ export function MenuNavigation({
         left: 0,
         right: 0,
         zIndex: 30,
-        backgroundColor: 'var(--app-bg, #400810)',
+        backgroundColor: 'var(--app-bg, #0B0B0B)',
         borderColor: 'var(--auto-border, rgba(255, 255, 255, 0.2))',
         width: '100%'
       }}
@@ -129,7 +129,7 @@ export function MenuNavigation({
                 <div 
                   className="absolute left-0 top-0 bottom-0 w-4 transition-colors duration-300 group-hover:opacity-75"
                   style={{
-                    background: `linear-gradient(to right, var(--auto-edge-accent, rgba(64, 8, 16, 0.4)), transparent)`,
+                    background: `linear-gradient(to right, var(--auto-edge-accent, rgba(11, 11, 11, 0.4)), transparent)`,
                     clipPath: 'polygon(0 0, 100% 0, 0 100%)',
                     borderRadius: '0.75rem 0 0 0.75rem'
                   }}
@@ -138,7 +138,7 @@ export function MenuNavigation({
                 <div 
                   className="absolute right-0 top-0 bottom-0 w-4 transition-colors duration-300 group-hover:opacity-75"
                   style={{
-                    background: `linear-gradient(to left, var(--auto-edge-accent, rgba(64, 8, 16, 0.4)), transparent)`,
+                    background: `linear-gradient(to left, var(--auto-edge-accent, rgba(11, 11, 11, 0.4)), transparent)`,
                     clipPath: 'polygon(100% 0, 100% 100%, 0 100%)',
                     borderRadius: '0 0.75rem 0.75rem 0'
                   }}
